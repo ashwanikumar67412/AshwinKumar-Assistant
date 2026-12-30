@@ -1,4 +1,3 @@
-
 import os
 import re
 import datetime
@@ -883,6 +882,11 @@ RETRIEVED DOCUMENT INFORMATION:
 def get_answer(question, history):
 
     q = question.lower()
+
+    # NEW: greeting reply
+    words = re.findall(r"[a-z]+", q)
+    if words and all(word in ["hello", "hey", "hi"] for word in words):
+        return "Hello! How can I help you?"
 
     if any(word in q for word in [
         "who created you",
