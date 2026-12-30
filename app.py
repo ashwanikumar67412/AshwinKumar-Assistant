@@ -59,7 +59,8 @@ def is_valid_groq_api_key(api_key: str):
 
 
 GROQ_API_KEY = get_groq_api_key()
-PDF_PATH = DATA_DIR / "comapanypolicys.pdf"
+BASE_DIR = Path(__file__).parent
+PDF_PATH = BASE_DIR / "comapanypolicys.pdf"
 MODEL_NAME = get_setting("GROQ_MODEL", "llama-3.1-8b-instant")
 
 if not is_valid_groq_api_key(GROQ_API_KEY):
